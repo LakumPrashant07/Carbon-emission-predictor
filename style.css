@@ -1,0 +1,141 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Top Links Container */
+.top-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+/* Default link button */
+.top-links a {
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f2027;
+    background: #00ffea;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 0 15px #00ffea, 0 0 30px #00ffea55;
+    transition: 0.3s;
+}
+
+.top-links a:hover {
+    background: #00d4b4;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+/* Visualization Button Special Style */
+.viz-btn {
+    background: linear-gradient(135deg, #00FFD5, #00A8FF);
+    color: #002b36 !important;
+}
+
+.viz-btn:hover {
+    box-shadow: 0 0 25px #00FFD5;
+}
+
+/* Container */
+.container {
+    background: rgba(10,10,10,0.85);
+    border-radius: 25px;
+    padding: 40px 30px;
+    width: 500px;
+    max-width: 95%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    transition: 0.3s;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* Title */
+.container h1 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #00ffea;
+    white-space: nowrap;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin: 12px 0 5px;
+    color: #cfd8dc;
+}
+
+/* Inputs */
+select, input[type="number"] {
+    width: 95%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: none;
+    background: #e0f7ff;
+    color: #003366;
+}
+
+select:focus, input:focus {
+    box-shadow: 0 0 10px #00ffea;
+}
+
+/* Predict Button */
+button {
+    width: 60%;
+    padding: 12px;
+    font-weight: bold;
+    background: #00ffea;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00d4b4;
+    transform: scale(1.05);
+}
+
+/* Result */
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #00ffea;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .container {
+        width: 90%;
+    }
+
+    .container h1 {
+        font-size: 22px;
+        white-space: normal;
+    }
+
+    button {
+        width: 80%;
+    }
+}

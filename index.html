@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Carbon Emission Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Top Links -->
+<div class="top-links">
+    <a href="personal carbon footprint calculator.html" target="_blank">
+        Personal Carbon Footprint Calculator
+    </a>
+
+    <a href="http://127.0.0.1:5001" target="_blank" class="viz-btn">
+        🌍 Open Carbon Visualization Dashboard
+    </a>
+</div>
+
+<div class="container">
+    <h1>🌍 Carbon Emission Prediction</h1>
+
+    <!-- Country Dropdown -->
+    <label>Choose Country</label>
+    <select id="country">
+        <option disabled selected>All countries list</option>
+    </select>
+
+    <!-- Year Input -->
+    <label>Enter Year</label>
+    <input type="number" id="year" min="1900" max="2100">
+
+    <!-- Source Dropdown -->
+    <label>Select Source for Carbon Emission or Total CO₂</label>
+    <select id="source">
+        <option value="coal">Coal</option>
+        <option value="gas">Gas</option>
+        <option value="oil">Oil</option>
+        <option value="cement">Cement</option>
+        <option value="land use change">Land Use Change</option>
+        <option value="co2 including luc">Total CO₂</option>
+    </select>
+
+    <button onclick="predict()">Predict</button>
+
+    <p id="result">
+        Predicted annual CO₂ in million ton is __
+    </p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Carbon Calculator</title>
+<style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 50px 20px;
+    }
+
+    .container {
+        background: rgba(10,10,10,0.95);
+        border-radius: 30px;
+        padding: 60px 50px;
+        width: 900px;
+        max-width: 95%;
+        box-shadow: 0 0 40px #00FFD5, 0 0 80px #00FFD555;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .container:hover { transform: translateY(-5px); }
+
+    h1 {
+        font-size: 36px;
+        margin-bottom: 40px;
+        color: #00FFD5;
+        text-shadow: 0 0 10px #00FFD5, 0 0 20px #00FFD588;
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        margin: 12px 0 8px;
+        font-size: 18px;
+        color: #e0e0e0;
+    }
+
+    select, input[type="number"] {
+        width: 100%;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+        border-radius: 15px;
+        border: none;
+        font-size: 16px;
+        outline: none;
+        background: #1E3C72;
+        color: #fff;
+        box-shadow: 0 0 10px #00FFD544 inset;
+        transition: all 0.3s ease;
+    }
+
+    select:focus, input[type="number"]:focus {
+        box-shadow: 0 0 15px #00FFD5 inset, 0 0 20px #00FFD5;
+    }
+
+    /* Sliders */
+    .slider-container { position: relative; margin-bottom: 30px; }
+    input[type="range"] {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 14px;
+        border-radius: 10px;
+        background: #555;
+        outline: none;
+        box-shadow: 0 0 8px #00FFD544;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 28px;
+        height: 28px;
+        background: #00FFD5;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 0 15px #00FFD5, 0 0 30px #00FFD544;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+        background: #00FFD5;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 0 15px #00FFD5, 0 0 30px #00FFD544;
+        transition: all 0.3s ease;
+    }
+
+    .bubble {
+    position: absolute;
+    background: #00FFD5;
+    color: #0a1f2f;
+    padding: 2px 6px;       /* smaller padding */
+    border-radius: 5px;     /* smaller rounded corners */
+    font-weight: bold;
+    font-size: 12px;        /* smaller font */
+    transform: translate(-50%, -140%); /* slightly above thumb */
+    pointer-events: none;
+    box-shadow: 0 0 6px #00FFD5, 0 0 12px #00FFD544; /* smaller glow */
+}
+
+    .row { display: flex; gap: 40px; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 300px; }
+
+    button {
+        width: 60%;
+        padding: 16px 0;
+        font-size: 18px;
+        font-weight: bold;
+        color: #0A1F2F;
+        background: #00FFD5;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 0 20px #00FFD5, 0 0 40px #00FFD544;
+        display: block;
+        margin: 25px auto 0 auto;
+        transition: all 0.4s ease;
+    }
+
+    button:hover {
+        background: #00C1A7;
+        color: #fff;
+        transform: scale(1.05);
+        box-shadow: 0 0 30px #00C1A7, 0 0 55px #00C1A755;
+    }
+
+    .result {
+        margin-top: 40px;
+        padding: 30px;
+        border-radius: 25px;
+        background: rgba(0,0,0,0.85);
+        display: none;
+        box-shadow: 0 0 20px #00FFD5, 0 0 40px #00FFD533;
+    }
+
+    .info { 
+        background: #1E3C72; 
+        padding: 12px; 
+        border-left: 6px solid #00FFD5; 
+        margin: 12px 0; 
+        color: #fff; 
+        border-radius: 10px;
+        box-shadow: 0 0 10px #00FFD544;
+    }
+
+    .success { 
+        background: #3cdbc0e6; 
+        padding: 14px; 
+        border-left: 6px solid #00FFD5; 
+        margin: 12px 0; 
+        color: #f9fafc; 
+        font-weight: bold;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #0df6cf7b;
+    }
+
+    .warning { 
+        background: #e9c456f1; 
+        padding: 14px; 
+        border-left: 6px solid #FFC107; 
+        margin: 12px 0; 
+        color: #fdfefe; 
+        font-weight: bold;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #FFC10744;
+    }
+
+    @media screen and (max-width: 480px) {
+        .container { width: 95%; padding: 40px 20px; }
+        h1 { font-size: 28px; }
+        button { width: 80%; font-size: 16px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Personal Carbon Calculator</h1>
+
+    <label>🌍 Your Country</label>
+    <select id="country"><option value="India">India</option></select>
+
+    <div class="row">
+        <div class="col">
+            <div class="slider-container">
+                <label>🚗 Daily commute distance (km)</label>
+                <input type="range" id="distance" min="0" max="100" step="1" value="0">
+                <div class="bubble" id="distanceBubble">0 km</div>
+            </div>
+
+            <div class="slider-container">
+                <label>💡 Monthly electricity consumption (kWh)</label>
+                <input type="range" id="electricity" min="0" max="1000" step="1" value="0">
+                <div class="bubble" id="electricityBubble">0 kWh</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="slider-container">
+                <label>🗑️ Waste generated per week (kg)</label>
+                <input type="range" id="waste" min="0" max="100" step="1" value="0">
+                <div class="bubble" id="wasteBubble">0 kg</div>
+            </div>
+
+            <label>🍽️ Number of meals per day</label>
+            <input type="number" id="meals" min="0" max="20" step="1" value="0">
+        </div>
+    </div>
+
+    <button onclick="calculateEmissions()">Calculate CO2 Emissions</button>
+
+    <div class="result" id="results">
+        <h2>Results</h2>
+        <div id="categoryEmissions"></div>
+        <div id="totalEmissions"></div>
+        <div class="warning">
+            In 2024, India’s per-capita emissions stand at 2.2 tonnes/year. India is the third largest emitter of carbon at 3.2 billion tonnes annually.
+        </div>
+    </div>
+</div>
+
+<script>
+const EMISSION_FACTORS = { "India": { "Transportation": 0.14, "Electricity": 0.82, "Diet": 1.25, "Waste": 0.1 } };
+
+const sliders = [
+    { id: 'distance', bubble: 'distanceBubble', unit: 'km' },
+    { id: 'electricity', bubble: 'electricityBubble', unit: 'kWh' },
+    { id: 'waste', bubble: 'wasteBubble', unit: 'kg' },
+];
+
+sliders.forEach(s => {
+    const slider = document.getElementById(s.id);
+    const bubble = document.getElementById(s.bubble);
+    const setBubble = () => {
+        const val = slider.value;
+        const min = slider.min;
+        const max = slider.max;
+        const percent = (val - min) / (max - min) * 100;
+        bubble.innerText = val + ' ' + s.unit;
+        bubble.style.left = `calc(${percent}% )`;
+    };
+    slider.addEventListener('input', setBubble);
+    setBubble();
+});
+
+function calculateEmissions() {
+    let country = document.getElementById('country').value;
+    let distance = parseFloat(document.getElementById('distance').value);
+    let electricity = parseFloat(document.getElementById('electricity').value);
+    let waste = parseFloat(document.getElementById('waste').value);
+    let meals = parseFloat(document.getElementById('meals').value);
+
+    distance *= 365;
+    electricity *= 12;
+    meals *= 365;
+    waste *= 52;
+
+    let transportationEmissions = (EMISSION_FACTORS[country]["Transportation"] * distance / 1000).toFixed(2);
+    let electricityEmissions = (EMISSION_FACTORS[country]["Electricity"] * electricity / 1000).toFixed(2);
+    let dietEmissions = (EMISSION_FACTORS[country]["Diet"] * meals / 1000).toFixed(2);
+    let wasteEmissions = (EMISSION_FACTORS[country]["Waste"] * waste / 1000).toFixed(2);
+
+    let totalEmissions = (
+        parseFloat(transportationEmissions) +
+        parseFloat(electricityEmissions) +
+        parseFloat(dietEmissions) +
+        parseFloat(wasteEmissions)
+    ).toFixed(2);
+
+    document.getElementById('categoryEmissions').innerHTML = `
+        <div class="info">🚗 Transportation: ${transportationEmissions} tonnes CO2/year</div>
+        <div class="info">💡 Electricity: ${electricityEmissions} tonnes CO2/year</div>
+        <div class="info">🍽️ Diet: ${dietEmissions} tonnes CO2/year</div>
+        <div class="info">🗑️ Waste: ${wasteEmissions} tonnes CO2/year</div>
+    `;
+    document.getElementById('totalEmissions').innerHTML = `
+        <div class="success">🌍 Total carbon footprint: ${totalEmissions} tonnes CO2/year</div>
+    `;
+    document.getElementById('results').style.display = 'block';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0a1f2f, #12344d);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin: 10px;
+}
+
+/* Controls */
+.controls {
+    margin: 10px;
+}
+
+input, button {
+    padding: 8px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* Map */
+#map {
+    height: 500px;
+    width: 95%;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,255,213,0.3);
+}
+
+/* Legend */
+.legend {
+    width: 80%;
+    margin: 15px auto;
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.colors {
+    height: 20px;
+    background: linear-gradient(to right,
+        #fbfbfa,
+        #f7f265,
+        #c9cb1a,
+        #d18045,
+        #a16d19,
+        #f23f63,
+        #d56567,
+        #8e0d33,
+        #600b25,
+        #380211
+    );
+    border-radius: 5px;
+}
+
+.labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+/* Charts */
+.charts {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+canvas {
+    width: 45% !important;
+    height: 300px !important;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 10px;
+}

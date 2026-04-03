@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Carbon Emission Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>🌍 Carbon Emission Dashboard</h1>
+
+<div class="controls">
+    <input type="range" id="yearSlider" min="1960" max="2022" value="2000">
+    <span id="yearValue">2000</span>
+
+    <input type="text" id="countryInput" placeholder="Search Country">
+    <button onclick="loadTrend()">Search</button>
+</div>
+
+<div id="map"></div>
+
+<!-- Legend -->
+<div class="legend">
+    <h3>CO₂ Emission Scale</h3>
+    <div class="colors"></div>
+    <div class="labels">
+        <span>0</span>
+        <span>50</span>
+        <span>100</span>
+        <span>200</span>
+        <span>500</span>
+        <span>1000</span>
+        <span>3000</span>
+        <span>5000</span>
+        <span>10000+</span>
+    </div>
+</div>
+
+<div class="charts">
+    <canvas id="barChart"></canvas>
+    <canvas id="lineChart"></canvas>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="/static/script.js"></script>
+
+</body>
+</html>
